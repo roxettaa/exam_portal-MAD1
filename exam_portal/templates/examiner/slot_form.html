@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">{% if slot %}Edit Slot{% else %}Create Slot{% endif %}</h3>
+{% if not slot and not exams %}
+<p>Slot creation is not open for any of your examinations right now.</p>
+{% else %}
+<form method="post" class="col-md-6">
+    {% if slot %}
+    <p>Examination: {{ slot.exam_name }}</p>
+    {% else %}
+    <div class="mb-3">
+        <label class="form-label">Examination</label>
+        <select name="exam_id" class="form-select">
+            {% for e in exams %}
+            <option value="{{ e.id }}">{{ e.name }} (until {{ e.slot_end }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    {% endif %}
+    <div class="mb-3">
+        <label class="form-label">Date</label>
+        <input type="date" name="date" class="form-control" value="{{ slot.date if slot }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Start Time</label>
+        <input type="time" name="start_time" class="form-control" value="{{ slot.start_time if slot }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">End Time</label>
+        <input type="time" name="end_time" class="form-control" value="{{ slot.end_time if slot }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Maximum Student Capacity</label>
+        <input type="number" name="capacity" min="1" class="form-control" value="{{ slot.capacity if slot }}" required>
+    </div>
+    <button class="btn btn-primary">Save</button>
+    <a href="{{ url_for('examiner_slots') }}" class="btn btn-link">Cancel</a>
+</form>
+{% endif %}
+{% endblock %}

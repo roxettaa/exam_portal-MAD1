@@ -1,0 +1,128 @@
+:root {
+    --bs-primary: #0f766e;
+    --bs-primary-rgb: 15, 118, 110;
+    --bs-link-color: #0f766e;
+    --bs-link-hover-color: #115e59;
+    --bs-body-bg: #f4f1ea;
+    --bs-body-font-family: Georgia, "Times New Roman", serif;
+}
+
+body {
+    background: #f4f1ea;
+    color: #2b2b2b;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: #134e4a;
+    padding: 24px 16px;
+}
+
+.sidebar .brand {
+    display: block;
+    color: #fef3c7;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 4px;
+}
+
+.sidebar .who {
+    color: #99f6e4;
+    font-size: 0.85rem;
+    margin-bottom: 24px;
+}
+
+.sidebar a.item {
+    display: block;
+    color: #ccfbf1;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 2px;
+}
+
+.sidebar a.item:hover {
+    background: #0f766e;
+    color: #fff;
+}
+
+.sidebar a.logout {
+    margin-top: 24px;
+    color: #fde68a;
+}
+
+.main {
+    flex-grow: 1;
+    padding: 32px 40px;
+    min-width: 0;
+}
+
+h3 {
+    border-bottom: 2px solid #0f766e;
+    padding-bottom: 6px;
+    margin-bottom: 20px !important;
+}
+
+.card {
+    border: 1px solid #d6d3c9;
+    border-radius: 10px;
+    background: #fffdf8;
+}
+
+.table {
+    background: #fffdf8;
+}
+
+.table > thead th {
+    background: #e7e3d6;
+    border-bottom: 2px solid #c9c4b0;
+}
+
+.btn {
+    border-radius: 20px;
+}
+
+.btn-primary {
+    --bs-btn-bg: #0f766e;
+    --bs-btn-border-color: #0f766e;
+    --bs-btn-hover-bg: #115e59;
+    --bs-btn-hover-border-color: #115e59;
+    --bs-btn-active-bg: #134e4a;
+    --bs-btn-active-border-color: #134e4a;
+}
+
+.form-control, .form-select {
+    background: #fffdf8;
+    border-color: #c9c4b0;
+}
+
+.login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #134e4a;
+    padding: 20px;
+}
+
+.login-box {
+    background: #fffdf8;
+    width: 100%;
+    max-width: 400px;
+    padding: 32px;
+    border-radius: 12px;
+    border-top: 6px solid #d97706;
+}
+
+@media (max-width: 768px) {
+    .layout { display: block; }
+    .sidebar { width: 100%; }
+    .main { padding: 20px 16px; }
+}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Examinations</h3>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search by name"></div>
+    <div class="col-md-3">
+        <select name="type" class="form-select">
+            <option value="">All types</option>
+            {% for t in types %}
+            <option {% if t == exam_type %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="course" class="form-select">
+            <option value="">All courses</option>
+            {% for c in courses %}
+            <option value="{{ c.id }}" {% if c.id|string == course_id %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-auto"><button class="btn btn-secondary">Search</button></div>
+</form>
+<table class="table table-bordered">
+    <tr><th>Name</th><th>Course</th><th>Type</th><th>Duration</th><th>Maximum Marks</th><th>Booking</th><th>Status</th><th></th></tr>
+    {% for e in exams %}
+    <tr>
+        <td>{{ e.name }}</td>
+        <td>{{ e.course_name }}</td>
+        <td>{{ e.type }}</td>
+        <td>{{ e.duration }} min</td>
+        <td>{{ e.max_marks }}</td>
+        <td>{{ e.book_start }} to {{ e.book_end }}</td>
+        <td>{{ e.status }}</td>
+        <td><a href="{{ url_for('student_exam_detail', exam_id=e.id) }}" class="btn btn-sm btn-primary">View</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8">No examinations found</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

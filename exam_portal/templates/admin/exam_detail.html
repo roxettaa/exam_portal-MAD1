@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ exam.name }}</h3>
+<p>
+    Course: {{ exam.course_name }} | Type: {{ exam.type }} | Duration: {{ exam.duration }} min |
+    Maximum Marks: {{ exam.max_marks }}<br>
+    Slot creation: {{ exam.slot_start }} to {{ exam.slot_end }} |
+    Booking: {{ exam.book_start }} to {{ exam.book_end }}<br>
+    <strong>Status: {{ exam.status }}</strong>
+</p>
+
+<form method="post" action="{{ url_for('exam_status', exam_id=exam.id) }}" class="mb-4">
+    <button name="status" value="Slot Creation" class="btn btn-sm btn-success">Open Slot Creation</button>
+    <button name="status" value="Draft" class="btn btn-sm btn-warning">Close Slot Creation</button>
+    <button name="status" value="Booking Open" class="btn btn-sm btn-success">Open Booking</button>
+    <button name="status" value="Closed" class="btn btn-sm btn-warning">Close Booking</button>
+    <button name="status" value="Completed" class="btn btn-sm btn-primary">Publish Results</button>
+</form>
+
+<h5>Assigned Examiners</h5>
+<table class="table table-bordered">
+    <tr><th>Name</th><th>Department</th><th></th></tr>
+    {% for u in assigned %}
+    <tr>
+        <td>{{ u.name }}</td>
+        <td>{{ u.department }}</td>
+        <td>
+            <form method="post" action="{{ url_for('exam_examiner_remove', exam_id=exam.id, examiner_id=u.id) }}">
+                <button class="btn btn-sm btn-danger">Remove</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3">No examiners assigned</td></tr>
+    {% endfor %}
+</table>
+{% if others %}
+<form method="post" action="{{ url_for('exam_examiner_add', exam_id=exam.id) }}" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <select name="examiner_id" class="form-select">
+            {% for u in others %}
+            <option value="{{ u.id }}">{{ u.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-auto"><button class="btn btn-primary">Assign Examiner</button></div>
+</form>
+{% endif %}
+
+<div class="d-flex justify-content-between">
+    <h5>Rubrics (total {{ total }} of {{ exam.max_marks }} marks)</h5>
+    <a href="{{ url_for('rubric_form', exam_id=exam.id) }}" class="btn btn-sm btn-primary">Add Rubric</a>
+</div>
+<table class="table table-bordered">
+    <tr><th>Criterion</th><th>Maximum Marks</th><th>Weightage</th><th>Description</th><th></th></tr>
+    {% for r in rubrics %}
+    <tr>
+        <td>{{ r.name }}</td>
+        <td>{{ r.max_marks }}</td>
+        <td>{{ r.weightage }}</td>
+        <td>{{ r.description }}</td>
+        <td>
+            <a href="{{ url_for('rubric_form', rubric_id=r.id) }}" class="btn btn-sm btn-secondary">Edit</a>
+            <form method="post" action="{{ url_for('rubric_delete', rubric_id=r.id) }}" class="d-inline">
+                <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No rubrics yet</td></tr>
+    {% endfor %}
+</table>
+
+<h5>Slots</h5>
+<table class="table table-bordered">
+    <tr><th>ID</th><th>Examiner</th><th>Date</th><th>Time</th><th>Capacity</th><th>Available</th><th>Status</th></tr>
+    {% for s in slots %}
+    <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.examiner_name }}</td>
+        <td>{{ s.date }}</td>
+        <td>{{ s.start_time }} - {{ s.end_time }}</td>
+        <td>{{ s.capacity }}</td>
+        <td>{{ s.available }}</td>
+        <td>{{ s.status }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">No slots yet</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

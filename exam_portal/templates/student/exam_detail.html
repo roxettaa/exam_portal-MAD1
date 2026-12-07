@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ exam.name }}</h3>
+<p>
+    Course: {{ exam.course_name }} | Type: {{ exam.type }} | Duration: {{ exam.duration }} min |
+    Maximum Marks: {{ exam.max_marks }}<br>
+    Booking: {{ exam.book_start }} to {{ exam.book_end }} | Status: {{ exam.status }}
+</p>
+
+<h5>Evaluation Criteria</h5>
+<table class="table table-bordered">
+    <tr><th>Criterion</th><th>Maximum Marks</th><th>Description</th></tr>
+    {% for r in rubrics %}
+    <tr><td>{{ r.name }}</td><td>{{ r.max_marks }}</td><td>{{ r.description }}</td></tr>
+    {% else %}
+    <tr><td colspan="3">Not added yet</td></tr>
+    {% endfor %}
+</table>
+
+<h5>Slots</h5>
+{% if mine %}
+<div class="alert alert-success">You have already booked a slot for this examination.</div>
+{% endif %}
+<table class="table table-bordered">
+    <tr><th>Examiner</th><th>Date</th><th>Time</th><th>Seats Left</th><th>Status</th><th></th></tr>
+    {% for s in slots %}
+    <tr>
+        <td>{{ s.examiner_name }}</td>
+        <td>{{ s.date }}</td>
+        <td>{{ s.start_time }} - {{ s.end_time }}</td>
+        <td>{{ s.available }}</td>
+        <td>{{ s.status }}</td>
+        <td>
+            {% if open and not mine and s.status == 'Available' %}
+            <form method="post" action="{{ url_for('book_slot', slot_id=s.id) }}">
+                <button class="btn btn-sm btn-primary">Book</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No slots yet</td></tr>
+    {% endfor %}
+</table>
+<a href="{{ url_for('student_exams') }}" class="btn btn-link">Back</a>
+{% endblock %}

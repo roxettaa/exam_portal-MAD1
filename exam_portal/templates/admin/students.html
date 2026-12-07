@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Students</h3>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search by name or ID"></div>
+    <div class="col-auto"><button class="btn btn-secondary">Search</button></div>
+</form>
+<table class="table table-bordered">
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Department</th></tr>
+    {% for u in students %}
+    <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.phone }}</td>
+        <td>{{ u.department }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No students found</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

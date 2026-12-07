@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Student Dashboard</h3>
+
+<h5>Available Examinations</h5>
+<table class="table table-bordered">
+    <tr><th>Name</th><th>Course</th><th>Type</th><th>Booking Until</th><th></th></tr>
+    {% for e in exams %}
+    <tr>
+        <td>{{ e.name }}</td>
+        <td>{{ e.course_name }}</td>
+        <td>{{ e.type }}</td>
+        <td>{{ e.book_end }}</td>
+        <td><a href="{{ url_for('student_exam_detail', exam_id=e.id) }}" class="btn btn-sm btn-primary">View</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No examinations are open for booking</td></tr>
+    {% endfor %}
+</table>
+
+<h5>Available Slots</h5>
+<table class="table table-bordered">
+    <tr><th>Examination</th><th>Examiner</th><th>Date</th><th>Time</th><th>Seats Left</th><th></th></tr>
+    {% for s in slots %}
+    <tr>
+        <td>{{ s.exam_name }}</td>
+        <td>{{ s.examiner_name }}</td>
+        <td>{{ s.date }}</td>
+        <td>{{ s.start_time }} - {{ s.end_time }}</td>
+        <td>{{ s.available }}</td>
+        <td><a href="{{ url_for('student_exam_detail', exam_id=s.exam_id) }}" class="btn btn-sm btn-primary">Book</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No slots available</td></tr>
+    {% endfor %}
+</table>
+
+<h5>Upcoming Examinations</h5>
+<table class="table table-bordered">
+    <tr><th>Examination</th><th>Date</th><th>Time</th><th>Examiner</th></tr>
+    {% for b in upcoming %}
+    <tr>
+        <td>{{ b.exam_name }}</td>
+        <td>{{ b.date }}</td>
+        <td>{{ b.start_time }} - {{ b.end_time }}</td>
+        <td>{{ b.examiner_name }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">Nothing upcoming</td></tr>
+    {% endfor %}
+</table>
+
+<h5>Published Results</h5>
+<table class="table table-bordered">
+    <tr><th>Examination</th><th>Marks</th></tr>
+    {% for r in results %}
+    <tr>
+        <td>{{ r.exam_name }}</td>
+        <td>{{ r.total }} / {{ r.max_marks }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="2">No results published yet</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

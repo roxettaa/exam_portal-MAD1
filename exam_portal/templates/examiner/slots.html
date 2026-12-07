@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h3>My Slots</h3>
+    <a href="{{ url_for('slot_form') }}" class="btn btn-primary">Create Slot</a>
+</div>
+<table class="table table-bordered">
+    <tr><th>Examination</th><th>Date</th><th>Time</th><th>Capacity</th><th>Booked</th><th>Status</th><th>Actions</th></tr>
+    {% for s in slots %}
+    <tr>
+        <td>{{ s.exam_name }}</td>
+        <td>{{ s.date }}</td>
+        <td>{{ s.start_time }} - {{ s.end_time }}</td>
+        <td>{{ s.capacity }}</td>
+        <td>{{ s.booked }}</td>
+        <td>{{ s.status }}</td>
+        <td>
+            <a href="{{ url_for('slot_students', slot_id=s.id) }}" class="btn btn-sm btn-primary">Students</a>
+            {% if s.exam_status in ['Draft', 'Slot Creation'] %}
+            <a href="{{ url_for('slot_form', slot_id=s.id) }}" class="btn btn-sm btn-secondary">Edit</a>
+            <form method="post" action="{{ url_for('slot_delete', slot_id=s.id) }}" class="d-inline">
+                <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">No slots yet</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

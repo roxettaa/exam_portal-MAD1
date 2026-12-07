@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exam Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if session.role %}
+<div class="layout">
+    <div class="sidebar">
+        <a class="brand" href="{{ url_for('home') }}">Exam Portal</a>
+        <div class="who">{{ session.name }} ({{ session.role }})</div>
+        {% if session.role == 'admin' %}
+        <a class="item" href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a class="item" href="{{ url_for('admin_courses') }}">Courses</a>
+        <a class="item" href="{{ url_for('admin_exams') }}">Examinations</a>
+        <a class="item" href="{{ url_for('admin_examiners') }}">Examiners</a>
+        <a class="item" href="{{ url_for('admin_students') }}">Students</a>
+        <a class="item" href="{{ url_for('admin_slots') }}">Slots</a>
+        <a class="item" href="{{ url_for('admin_bookings') }}">Bookings</a>
+        {% elif session.role == 'examiner' %}
+        <a class="item" href="{{ url_for('examiner_dashboard') }}">Dashboard</a>
+        <a class="item" href="{{ url_for('examiner_slots') }}">My Slots</a>
+        <a class="item" href="{{ url_for('slot_form') }}">Create Slot</a>
+        {% elif session.role == 'student' %}
+        <a class="item" href="{{ url_for('student_dashboard') }}">Dashboard</a>
+        <a class="item" href="{{ url_for('student_exams') }}">Examinations</a>
+        <a class="item" href="{{ url_for('student_bookings') }}">My Bookings</a>
+        <a class="item" href="{{ url_for('student_results') }}">Results</a>
+        <a class="item" href="{{ url_for('student_profile') }}">Profile</a>
+        {% endif %}
+        <a class="item logout" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+    <div class="main">
+        {% for message in get_flashed_messages() %}
+        <div class="alert alert-warning">{{ message }}</div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </div>
+</div>
+{% else %}
+<div class="login-wrap">
+    <div class="login-box">
+        {% for message in get_flashed_messages() %}
+        <div class="alert alert-warning">{{ message }}</div>
+        {% endfor %}
+        {% block guest %}{% endblock %}
+    </div>
+</div>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Reschedule Booking</h3>
+<p>{{ booking.student_name }} - {{ booking.exam_name }}<br>
+Current slot: {{ booking.date }}, {{ booking.start_time }} - {{ booking.end_time }} ({{ booking.examiner_name }})</p>
+{% if slots %}
+<form method="post" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">New Slot</label>
+        <select name="slot_id" class="form-select">
+            {% for s in slots %}
+            <option value="{{ s.id }}">{{ s.date }}, {{ s.start_time }} - {{ s.end_time }} ({{ s.examiner_name }}, {{ s.available }} seats left)</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button class="btn btn-primary">Move Booking</button>
+    <a href="{{ url_for('admin_bookings') }}" class="btn btn-link">Cancel</a>
+</form>
+{% else %}
+<p>No other slot with free seats is available for this examination.</p>
+<a href="{{ url_for('admin_bookings') }}" class="btn btn-link">Back</a>
+{% endif %}
+{% endblock %}

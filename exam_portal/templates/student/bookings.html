@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">My Bookings</h3>
+<table class="table table-bordered">
+    <tr><th>ID</th><th>Examination</th><th>Examiner</th><th>Date</th><th>Time</th><th>Booked On</th><th>Status</th><th></th></tr>
+    {% for b in bookings %}
+    <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.exam_name }}</td>
+        <td>{{ b.examiner_name }}</td>
+        <td>{{ b.date }}</td>
+        <td>{{ b.start_time }} - {{ b.end_time }}</td>
+        <td>{{ b.booking_date }}</td>
+        <td>{{ b.status }}</td>
+        <td>
+            {% if b.status == 'Booked' and b.exam_status == 'Booking Open' and b.book_end >= today %}
+            <form method="post" action="{{ url_for('cancel_booking', booking_id=b.id) }}">
+                <button class="btn btn-sm btn-danger">Cancel</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8">No bookings yet</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

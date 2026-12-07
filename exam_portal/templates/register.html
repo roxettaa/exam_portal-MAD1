@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block guest %}
+<div>
+        <h3>Register</h3>
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Register as</label>
+                <select name="role" class="form-select">
+                    <option value="student">Student</option>
+                    <option value="examiner">Examiner</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" minlength="4" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Department</label>
+                <input type="text" name="department" class="form-control">
+            </div>
+            <button class="btn btn-primary">Register</button>
+            <a href="{{ url_for('login') }}" class="btn btn-link">Back to login</a>
+        </form>
+</div>
+{% endblock %}

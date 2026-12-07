@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h3>Examiners</h3>
+</div>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search by name or ID"></div>
+    <div class="col-auto"><button class="btn btn-secondary">Search</button></div>
+</form>
+<table class="table table-bordered">
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Department</th><th>Status</th><th>Actions</th></tr>
+    {% for u in examiners %}
+    <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.phone }}</td>
+        <td>{{ u.department }}</td>
+        <td>{{ u.status }}</td>
+        <td>
+            <form method="post" action="{{ url_for('examiner_status', user_id=u.id) }}">
+                {% if u.status != 'Approved' %}
+                <button name="status" value="Approved" class="btn btn-sm btn-success">Approve</button>
+                {% endif %}
+                {% if u.status != 'Inactive' %}
+                <button name="status" value="Inactive" class="btn btn-sm btn-danger">Deactivate</button>
+                {% endif %}
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">No examiners found</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

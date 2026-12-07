@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">{% if exam %}Edit Examination{% else %}Add Examination{% endif %}</h3>
+<form method="post" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">Course</label>
+        <select name="course_id" class="form-select" required>
+            {% for c in courses %}
+            <option value="{{ c.id }}" {% if exam and exam.course_id == c.id %}selected{% endif %}>{{ c.code }} - {{ c.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Examination Name</label>
+        <input type="text" name="name" class="form-control" value="{{ exam.name if exam }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Type</label>
+        <select name="type" class="form-select">
+            {% for t in types %}
+            <option {% if exam and exam.type == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Duration (minutes)</label>
+        <input type="number" name="duration" min="1" class="form-control" value="{{ exam.duration if exam }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Maximum Marks</label>
+        <input type="number" name="max_marks" min="1" class="form-control" value="{{ exam.max_marks if exam }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Slot Creation Start Date</label>
+        <input type="date" name="slot_start" class="form-control" value="{{ exam.slot_start if exam }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Slot Creation End Date</label>
+        <input type="date" name="slot_end" class="form-control" value="{{ exam.slot_end if exam }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Slot Booking Start Date</label>
+        <input type="date" name="book_start" class="form-control" value="{{ exam.book_start if exam }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Slot Booking End Date</label>
+        <input type="date" name="book_end" class="form-control" value="{{ exam.book_end if exam }}" required>
+    </div>
+    <button class="btn btn-primary">Save</button>
+    <a href="{{ url_for('admin_exams') }}" class="btn btn-link">Cancel</a>
+</form>
+{% endblock %}
